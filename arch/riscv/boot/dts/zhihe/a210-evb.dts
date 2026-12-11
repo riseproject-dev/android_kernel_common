@@ -134,6 +134,20 @@
 	dr_mode = "peripheral";
 };
 
+&gpio0 {
+	/*
+	 * U-Boot drives USBtypeC_PWREN (GPIO0_27) high on a210-dev. Keep it
+	 * low while USB-C runs in peripheral-only mode so the board does not
+	 * back-power 5V VBUS into an attached host.
+	 */
+	usb-typec-pwren-hog {
+		gpio-hog;
+		gpios = <27 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "USBtypeC_PWREN";
+	};
+};
+
 &aon_padctrl {
 	aoi2c1_pins: aoi2c1-0 {
 		i2c-pins {
