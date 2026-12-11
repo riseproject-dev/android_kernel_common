@@ -134,6 +134,15 @@
 	dr_mode = "peripheral";
 };
 
+&gpio0 {
+	usb-typec-pwren-hog {
+		gpio-hog;
+		gpios = <27 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "USBtypeC_PWREN";
+	};
+};
+
 &aon_padctrl {
 	aoi2c1_pins: aoi2c1-0 {
 		i2c-pins {
